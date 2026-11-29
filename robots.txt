@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://xxiao5235-svg.github.io/sitemap.xml
