@@ -55,13 +55,7 @@
     }
     .nav { height: 82px; display: flex; align-items: center; justify-content: space-between; }
     .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 600; letter-spacing: .2em; }
-    .brand-mark { width: 32px; height: 32px; position: relative; display: inline-block; }
-    .brand-mark::before, .brand-mark::after {
-      content: ""; position: absolute; width: 13px; height: 25px; top: 2px;
-      border: 1px solid var(--lavender); border-radius: 100% 0 100% 0; transform: rotate(35deg);
-    }
-    .brand-mark::before { left: 4px; }
-    .brand-mark::after { right: 3px; top: 6px; transform: rotate(-35deg) scaleX(-1); opacity: .65; }
+    .brand-logo { width: 148px; height: 64px; display: block; object-fit: cover; object-position: center; }
     .nav-links { display: flex; align-items: center; gap: 38px; color: #d3d0e6; font-size: 14px; }
     .nav-links a { transition: color .2s ease; }
     .nav-links a:hover { color: #fff; }
@@ -136,10 +130,13 @@
     .join .section-title { margin-bottom: 12px; }
     footer { padding: 26px 0; border-top: 1px solid var(--line); color: #aaa8bd; font-size: 13px; }
     .footer-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .footer-brand { color: #d4caff; letter-spacing: .2em; }
+    .footer-brand { display: inline-flex; align-items: center; color: #d4caff; letter-spacing: .2em; }
+    .footer-logo { width: 116px; height: 48px; object-fit: cover; object-position: center; display: block; }
     @media (max-width: 760px) {
       .shell { width: min(100% - 36px, 560px); }
       .nav { height: 70px; }
+      .brand-logo { width: 124px; height: 54px; }
+      .footer-logo { width: 108px; height: 44px; }
       .menu-toggle { display: block; }
       .nav-links { display: none; position: absolute; top: 69px; left: 0; right: 0; padding: 20px 24px 24px; background: rgba(11,15,32,.97); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 16px; }
       .nav-links.open { display: flex; }
@@ -169,7 +166,7 @@
 <body>
   <header class="topbar">
     <div class="shell nav">
-      <a class="brand" href="#home" aria-label="羽序首頁"><span class="brand-mark" aria-hidden="true"></span><span>羽序</span></a>
+      <a class="brand" href="#home" aria-label="羽序首頁"><img class="brand-logo" src="assets/yuxu-logo.png" alt="羽序 Logo"></a>
       <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false">☰</button>
       <nav class="nav-links" aria-label="主要導覽">
         <a href="#about">關於羽序</a>
@@ -252,7 +249,7 @@
       </div>
     </section>
   </main>
-  <footer><div class="shell footer-row"><span class="footer-brand">羽序 YUXU</span><span>陪伴創作者，走向自己的舞台。</span><span>© 2026 羽序</span></div></footer>
+  <footer><div class="shell footer-row"><span class="footer-brand"><img class="footer-logo" src="assets/yuxu-logo.png" alt="羽序"></span><span>陪伴創作者，走向自己的舞台。</span><span>© 2026 羽序</span></div></footer>
   <script>
     const toggle = document.querySelector('.menu-toggle');
     const nav = document.querySelector('.nav-links');
