@@ -125,6 +125,15 @@
     .step-num { color: var(--lavender); font-family: var(--serif); font-size: 14px; }
     .step h3 { margin: 0 0 5px; font-family: var(--serif); font-weight: 400; font-size: 18px; letter-spacing: .1em; }
     .step p { color: var(--muted); margin: 0; font-size: 15px; }
+    .people { background: #0b1021; }
+    .people-heading { text-align: center; margin-bottom: 44px; }
+    .people-heading .section-lead { margin: 0 auto; }
+    .people-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .people-card { min-height: 190px; padding: 28px 24px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); }
+    .people-card .card-number { color: #9c83e8; font-family: var(--serif); font-size: 12px; letter-spacing: .2em; }
+    .people-card h3 { margin: 22px 0 10px; font-family: var(--serif); font-weight: 400; font-size: 20px; letter-spacing: .12em; }
+    .people-card p { margin: 0; color: var(--lavender); font-size: 14px; letter-spacing: .08em; }
+    .discord-note { margin: 18px auto 0; color: rgba(226,222,246,.65); font-size: 13px; }
     .join { padding: 100px 0; text-align: center; background: radial-gradient(ellipse at 50% 100%, rgba(116,83,194,.23), transparent 55%), #0b1021; }
     .join .section-lead { margin: 0 auto 28px; }
     .join .section-title { margin-bottom: 12px; }
@@ -154,11 +163,15 @@
       .about-grid, .path-layout { grid-template-columns: 1fr; gap: 24px; }
       .about-note { margin-top: 8px; }
       .cards { grid-template-columns: 1fr; }
+      .people-grid { grid-template-columns: repeat(2, 1fr); }
+      .people-card { min-height: 160px; padding: 22px 18px; }
       .card { min-height: auto; }
       .values-heading { text-align: left; margin-bottom: 30px; }
       .values-heading .section-lead { margin: 0; }
       .join { padding: 76px 0; }
       .footer-row { align-items: flex-start; flex-direction: column; gap: 4px; }
+      .people-heading { text-align: left; }
+      .people-heading .section-lead { margin: 0; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   </style>
@@ -172,6 +185,7 @@
         <a href="#about">關於羽序</a>
         <a href="#values">我們相信</a>
         <a href="#path">成長旅程</a>
+        <a href="#people">藝人與合作</a>
         <a class="nav-cta" href="#join">招募資訊</a>
       </nav>
     </div>
@@ -240,12 +254,29 @@
       </div>
     </section>
 
+    <section class="section people" id="people">
+      <div class="shell">
+        <div class="people-heading">
+          <div class="section-kicker">Artists & Collaborators</div>
+          <h2 class="section-title">藝人與合作夥伴</h2>
+          <p class="section-lead">每一份創作都值得被看見，期待與更多創作者一起拓展羽序的舞台。</p>
+        </div>
+        <div class="people-grid">
+          <article class="people-card"><div class="card-number">01 / ARTISTS</div><h3>藝人</h3><p>敬請期待</p></article>
+          <article class="people-card"><div class="card-number">02 / ARTIST PARTNERS</div><h3>合作藝人</h3><p>敬請期待</p></article>
+          <article class="people-card"><div class="card-number">03 / ILLUSTRATORS</div><h3>合作繪師</h3><p>合作名單整理中，敬請期待</p></article>
+          <article class="people-card"><div class="card-number">04 / VIDEO EDITORS</div><h3>合作剪輯師</h3><p>合作名單整理中，敬請期待</p></article>
+        </div>
+      </div>
+    </section>
+
     <section class="join" id="join">
       <div class="shell">
         <div class="section-kicker">Your Story Starts Here</div>
         <h2 class="section-title">你的故事，正要展開。</h2>
         <p class="section-lead">如果你也想認真投入創作，歡迎持續關注羽序的招募與最新消息。</p>
         <a class="button button-primary" href="#home">回到頁首</a>
+        <p class="discord-note">官方 Discord 邀請連結將於確認後公開。</p>
       </div>
     </section>
   </main>
