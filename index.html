@@ -174,6 +174,18 @@
       .people-heading .section-lead { margin: 0; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+      /* Homepage brand emblem: crop the existing transparent logo to its symbol. */
+    .hero-logo {
+      display: block;
+      width: min(440px, 94%);
+      height: auto;
+      overflow: hidden;
+      filter: drop-shadow(0 0 24px rgba(200,181,255,.22));
+    }
+    @media (max-width: 760px) {
+      .hero-logo { width: min(270px, 85%); }
+      .hero-art { min-height: 300px; }
+    }
   </style>
 </head>
 <body>
@@ -203,9 +215,10 @@
             <a class="button button-quiet" href="#path">看看成長旅程</a>
           </div>
         </div>
-        <div class="hero-art" aria-label="羽翼與星軌的裝飾圖">
-          <div class="orbit"><span class="orbit-dot"></span></div>
-          <div class="feather"></div>
+        <div class="hero-art">
+          <svg class="hero-logo" viewBox="110 315 830 830" role="img" aria-label="羽序雙羽翼星軌標誌">
+            <image href="assets/yuxu-logo.png" width="2048" height="1448" />
+          </svg>
           <div class="art-caption">GROW AT YOUR OWN PACE</div>
         </div>
       </div>
