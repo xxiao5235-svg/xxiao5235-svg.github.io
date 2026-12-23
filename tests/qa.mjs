@@ -105,3 +105,14 @@ test('keyboard skip link and current breadcrumbs are present',()=>{
     assert.match(read(name+'.html'),/<nav class="breadcrumb"[^>]*>[^]*?<a href="collaborators.html">合作夥伴<\/a>/);
   }
 });
+
+test('every page uses the current official Discord invitation',()=>{
+  let count=0;
+  for(const name of pages){
+    const html=read(name);
+    const invites=[...html.matchAll(/href="(https:\/\/discord\.gg\/[^"]+)"/g)].map(m=>m[1]);
+    assert.ok(invites.length,name);
+    for(const invite of invites){assert.equal(invite,'https://discord.gg/kAsdC5jS5S',name);count++;}
+  }
+  assert.ok(count>=18);
+});
