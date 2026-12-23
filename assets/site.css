@@ -204,3 +204,8 @@
 .footer-links {display:flex;gap:16px;flex-wrap:wrap;}
 @media(max-width:960px){.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:81px;left:0;right:0;padding:20px 24px;background:#0b0f20;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:14px}.nav-links.open{display:flex}.nav-cta{text-align:center}.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.nav-links{top:69px}.page-hero{padding:116px 0 44px}.content-section{padding:44px 0 70px}.feature-links,.directory-grid,.profile-layout{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.empty-state{padding:28px 22px}.people-grid a.people-card{min-height:170px}.footer-row{gap:12px;}}
+
+/* Founder portrait and full-width character reference */
+[data-directory="founder"] .member-card img { aspect-ratio:1; object-fit:contain; }
+.gallery.founder-gallery { grid-template-columns:minmax(0,1fr); margin-bottom:32px; }
+.gallery.founder-gallery img { aspect-ratio:auto; height:auto; display:block; object-fit:contain; }
