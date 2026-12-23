@@ -61,7 +61,7 @@ test('sitemap points at existing pages; text-only world main',()=>{
   for(const [,raw] of read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)){
     const p=new URL(raw).pathname.slice(1)||'index.html';assert.ok(pages.includes(p),p);
   }
-  const main=read('world.html').match(/<main>[\s\S]*?<\/main>/)[0];
+  const main=read('world.html').match(/<main\b[^>]*>[\s\S]*?<\/main>/)[0];
   assert.doesNotMatch(main,/<(?:img|svg|video|picture|iframe)\b/i);
 });
 test('all 5 approved member profiles, return links, approved images',()=>{
@@ -93,3 +93,15 @@ test('mobile menu announces correct expanded and closed states, Escape restores 
   r.toggle.events.click();r.navLink.events.click();assert.equal(r.toggle.getAttribute('aria-expanded'),'false');
 });
 test('profile rendering works without Object.hasOwn (legacy browser compatibility)',()=>{assert.equal(run({id:'akiw',legacy:true}).hero.textContent,'Akiw');});
+
+test('keyboard skip link and current breadcrumbs are present',()=>{
+  for(const name of pages){
+    const html=read(name);
+    assert.match(html,/<a class="skip-link" href="#main-content">/,name);
+    assert.match(html,/<main id="main-content" tabindex="-1">/,name);
+    if(name!=='index.html')assert.match(html,/<span aria-current="page">[^<]+<\/span>/,name);
+  }
+  for(const name of ['partners','creators','illustrators','editors','designers']){
+    assert.match(read(name+'.html'),/<nav class="breadcrumb"[^>]*>[^]*?<a href="collaborators.html">合作夥伴<\/a>/);
+  }
+});

@@ -25,3 +25,11 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Desktop, tablet and mobile Chromium QA
         run: python tests/browser-qa.py
+      - name: Save desktop and mobile visual review screenshots
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beta-2-visual-review
+          path: qa-screenshots/
+          retention-days: 14
+          if-no-files-found: warn

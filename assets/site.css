@@ -255,3 +255,49 @@
   .nav-links .nav-cta{justify-content:center;}
 }
 @media(max-width:760px){.nav-links.open{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);}}
+
+/* Beta 2 — refine hierarchy and navigation without changing the brand or assets. */
+.skip-link {position:absolute;z-index:20;top:8px;left:12px;padding:10px 18px;background:#e1d7ff;color:#171128;border-radius:4px;transform:translateY(-150%);}
+.skip-link:focus {transform:none;}
+main:focus {outline:none;}
+.about :focus-visible {outline-color:#6244a4;}
+.nav-links a[aria-current="location"],.nav-links a[aria-current="page"] {color:var(--lavender);text-decoration:underline;text-underline-offset:6px;}
+.breadcrumb {display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;}
+.breadcrumb [aria-current="page"] {color:var(--ink);}
+.breadcrumb a {text-decoration:underline;text-underline-offset:3px;}
+.section-lead {font-size:16px;line-height:1.85;}
+.section-kicker {font-size:11px;}
+.people-card h3 {line-height:1.5;}
+.card-action {display:block;line-height:1.5;}
+.directory-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+.member-card {display:flex;flex-direction:column;min-width:0;min-height:172px;transition:border-color .2s,background .2s;}
+.member-card:hover,.member-card:focus-visible {background:#181e36;border-color:var(--lavender);}
+.member-body {display:flex;flex-direction:column;flex:1;min-width:0;padding:24px;}
+.member-body h2 {line-height:1.45;margin:6px 0 8px;overflow-wrap:anywhere;}
+.member-body p {font-size:15px;line-height:1.75;}
+.member-card-with-photo {flex-direction:row;align-items:stretch;}
+.member-card-with-photo img,[data-directory="founder"] .member-card img {width:34%;max-width:176px;aspect-ratio:auto;object-fit:contain;object-position:center;background:#0d1225;border-right:1px solid var(--line);}
+.profile-layout {margin-bottom:32px;gap:clamp(24px,4vw,48px);}
+.profile-layout .section-title {margin-top:0;font-size:clamp(25px,3vw,36px);letter-spacing:.04em;}
+.profile-photo {border-radius:6px;align-self:start;max-height:520px;}
+.profile-text-only {grid-template-columns:minmax(0,720px);}
+.profile-copy {font-size:16px;line-height:1.95;max-width:720px;margin:0 0 24px;}
+.gallery img {border-radius:6px;}
+.footer-links a {display:inline-flex;align-items:center;min-height:44px;}
+.lore-jump a {display:inline-flex;align-items:center;min-height:44px;}
+@media(max-width:760px){
+  .directory-grid {grid-template-columns:1fr;}
+  .member-body {padding:20px;}
+  .member-card-with-photo img,[data-directory="founder"] .member-card img {width:35%;max-width:148px;}
+  .section-lead,.profile-copy {font-size:16px;}
+  .page-hero h1 {letter-spacing:.07em;overflow-wrap:anywhere;}
+  .profile-layout {gap:24px;}
+  .profile-photo {max-width:360px;}
+  .lore-jump {gap:2px 20px;}
+  .lore-story > p {line-height:1.9;}
+}
+@media(max-width:360px){
+  .member-card-with-photo {flex-direction:column;}
+  .member-card-with-photo img,[data-directory="founder"] .member-card img {width:100%;max-width:none;height:180px;border-right:0;border-bottom:1px solid var(--line);}
+  .hero .actions .button,.join .actions .button {width:100%;}
+}
