@@ -246,3 +246,12 @@
 .lore-closing .actions {justify-content:center;}
 @media(max-width:960px){.world-feature-links{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:760px){.lore-hero{min-height:0;padding-bottom:50px}.lore-hero h1{letter-spacing:.1em}.lore-section{padding:58px 0}.lore-core{grid-template-columns:1fr;gap:12px}.lore-core article{padding:22px}.lore-roles > div{grid-template-columns:1fr;gap:6px}.world-feature-links{grid-template-columns:1fr;}}
+
+/* Beta 1: mobile navigation remains usable in narrow or short viewports. */
+@media(max-width:960px){
+  .menu-toggle{min-width:44px;min-height:44px;cursor:pointer;}
+  .nav-links.open{max-height:calc(100vh - 82px);max-height:calc(100dvh - 82px);overflow-y:auto;overscroll-behavior:contain;gap:4px;}
+  .nav-links a{display:flex;align-items:center;min-height:44px;padding:8px 12px;}
+  .nav-links .nav-cta{justify-content:center;}
+}
+@media(max-width:760px){.nav-links.open{max-height:calc(100vh - 70px);max-height:calc(100dvh - 70px);}}

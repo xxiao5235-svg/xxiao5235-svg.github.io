@@ -19,3 +19,10 @@
 
 ## Alpha 4
 新增 world.html 純文字世界觀專區「群羽之境」，保留原 Logo 及深紫色風格，沒有新增任何圖片或媒體。所有頁面導覽、首頁及品牌歷程均提供入口。幻想稱呼僅為敘事設定，不代表現實職務或契約權限。
+
+## Beta 1 測試方式
+- Node 22+：`node --test tests/qa.mjs`（不需額外 npm 套件）。
+- 真實瀏覽器測試：安裝 Python Playwright 與 Chromium 後執行 `python tests/browser-qa.py`；自動開啟暫時本機 HTTP 服務，不部署正式網站。
+- 開發分支 CI（如 GitHub Actions 可用）僅進行測試，不發布站點。
+- 本機 15 個 HTML、284 個相對連結及 4 個圖片已靜態校驗；9 項功能回歸測試通過。修正手機選單 aria-label、Escape 焦點還原及對 Object.hasOwn 缺失的相容性問題；手機短視窗選單加上可捲動及 44px 操作區。
+- 測試環境原有 Chromium 執行檔缺失，安裝下載遭拒，本機未完成真實桌機/手機畫面驗收。外部 Clibo 委託頁可開啟；兩個 X 與 Discord 本輪搜尋工具無法重新驗證（不代表連結失效）。正式合併前應檢查真實瀏覽器測試及外部連結。
