@@ -8,8 +8,11 @@
 ## 公開資料管理
 `assets/public-data.js` 只存放本人已同意公開的資料（公開 GitHub 分支也能被閱覽）。未批准資料、私人聯絡方式及原始內部文件絕不能進入這個 repository。approved 欄位是顯示規則，並非安全或存取控制。
 
-成員格式：id（唯一 ASCII 小寫 slug）、category（artists / partners / illustrators / editors / founder）、name、summary、bio、image（已授權 asset 或 HTTPS）、links（{label,url} 陣列）、works（{image,alt} 陣列）、approved: true。個人頁網址 profile.html?id=成員ID。若尚無成員，顯示敬請期待。改動資料前先確認素材著作權與成員同意。
+成員格式：id（唯一 ASCII 小寫 slug）、category（artists / partners / creators / illustrators / editors / designers / founder）、name、summary、bio、image（已授權 asset 或 HTTPS）、links（{label,url} 陣列）、works（{image,alt} 陣列）、approved: true。個人頁網址 profile.html?id=成員ID。若尚無成員，顯示敬請期待。改動資料前先確認素材著作權與成員同意。
 
 公告格式：id（唯一 slug）、date（YYYY-MM-DD）、title、summary、body、approved: true。公告詳情頁 news.html?id=公告ID。只在官方確認後才加入公告。
 
-尚未取得創始人及合作名單、額外官方社群網址或正式公告；因此本版不新增任何假資料，也不宣稱招募已開放。
+已納入經同意公開的創始人及首批合作夥伴；額外官方社群網址及正式公告尚待提供，本版不宣稱招募已開放。
+
+## Alpha 3
+合作夥伴總覽 collaborators.html，新增 creators.html、designers.html。合作總覽排除旗下藝人與創始人。未提供個人圖片或作品時保留文字介紹與已提供的對外連結。

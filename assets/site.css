@@ -209,3 +209,9 @@
 [data-directory="founder"] .member-card img { aspect-ratio:1; object-fit:contain; }
 .gallery.founder-gallery { grid-template-columns:minmax(0,1fr); margin-bottom:32px; }
 .gallery.founder-gallery img { aspect-ratio:auto; height:auto; display:block; object-fit:contain; }
+
+/* Alpha 3: partner category overview */
+.partner-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.partner-grid .people-card { min-height:180px; }
+@media(max-width:760px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:360px){.partner-grid{grid-template-columns:1fr;}}
