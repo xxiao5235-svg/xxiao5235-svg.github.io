@@ -1,0 +1,35 @@
+name: Beta 1 website QA (no deployment)
+on:
+  push:
+    branches: [develop/v2.0-alpha1]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Static and functional regression
+        run: node --test tests/qa.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official Playwright and Chromium
+        run: |
+          python -m pip install playwright==1.56.0
+          python -m playwright install --with-deps chromium
+      - name: Desktop, tablet and mobile Chromium QA
+        run: python tests/browser-qa.py
+      - name: Save desktop and mobile visual review screenshots
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: beta-2-visual-review
+          path: qa-screenshots/
+          retention-days: 14
+          if-no-files-found: warn
